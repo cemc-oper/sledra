@@ -7,17 +7,22 @@ launch, submission, and finish boundaries; each invocation and Attempt has a
 unique fixed context path. Payloads read that path from `SLEDRA_CONTEXT`
 without copying the context or consulting a mutable current-Run file.
 
-From the Sledra repository, with the sibling takflow repository and the local
-Sledra build already installed:
+Run these commands from the Sledra repository. Use a Python environment with
+the candidate TakFlow and its `observability` extra installed. The generator
+uses `takflow.flow.backends.ecflow` for the definition and `takflow.observability`
+for the legacy-v1 manifest.
 
 ```bash
-takflow_python=../../../../framework/takflow/.venv/bin/python
+takflow_python=/path/to/candidate/bin/python
+acceptance_root=$(mktemp -d)
 "$takflow_python" examples/generated/generate.py \
-  --output /tmp/sledra-generated-bundle --spec-dir spec/1.0.0
+  --output "$acceptance_root/bundle" --spec-dir spec/1.0.0
+test -s "$acceptance_root/bundle/synthetic.def"
+test -s "$acceptance_root/bundle/definition_manifest.json"
 PYTHONPATH=analysis/src analysis/.venv/bin/python \
   examples/generated/verify_flow.py \
-  --bundle /tmp/sledra-generated-bundle \
-  --workspace /tmp/sledra-generated-acceptance \
+  --bundle "$acceptance_root/bundle" \
+  --workspace "$acceptance_root/acceptance" \
   --sledra-bin build/bin/sledra
 ```
 
