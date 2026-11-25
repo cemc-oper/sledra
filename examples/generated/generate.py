@@ -11,7 +11,7 @@ import takflow
 from takflow.flow.backends.ecflow import EcflowBackend
 from takflow.config import ObservabilityConfig
 from takflow.flow import WorkflowEngine
-from takflow.toolkit.observability import (
+from takflow.observability import (
     TaskMapping,
     export_definition_manifest,
     write_definition_manifest,
